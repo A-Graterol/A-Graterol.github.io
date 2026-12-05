@@ -59,16 +59,21 @@
           </div>
         </div>
 
-        <aside class="glass-card terminal-card" aria-label="Resumen técnico del sistema">
+        <aside class="glass-card terminal-card" aria-label="Consola interactiva del sistema">
           <div class="terminal-bar">
             <div class="terminal-dots">
               <span class="dot red"></span>
               <span class="dot yellow"></span>
               <span class="dot green"></span>
             </div>
-            <span class="mono terminal-title">agraterol@infra-node:~</span>
+            <div class="terminal-tabs" role="group" aria-label="Comandos rápidos">
+              <button type="button" class="t-tab active" data-tcmd="whoami">whoami</button>
+              <button type="button" class="t-tab" data-tcmd="infra">infra</button>
+              <button type="button" class="t-tab" data-tcmd="apps">apps</button>
+              <button type="button" class="t-tab" data-tcmd="status">status</button>
+            </div>
           </div>
-          <pre class="terminal-body mono"><code><span class="t-cmd">$ whoami --profile</span>
+          <pre id="terminalOutput" class="terminal-body mono"><code><span class="t-cmd">$ whoami --profile</span>
 <span class="t-key">role</span>     : TSU Análisis y Diseño de Sistemas
 <span class="t-key">infra</span>    : FTTH · MikroTik · Ubuntu · Docker
 <span class="t-key">desktop</span>  : Electron · Python · Rust · C#
@@ -78,6 +83,10 @@
 <span class="t-ok">●</span> public_repos : <span id="metricRepos">—</span> sincronizados
 <span class="t-ok">●</span> ai_lab_ideas : <span id="metricIdeas">—</span> activas
 <span class="t-ok">●</span> showcases    : Apps &amp; Homelab (solo vista)</code></pre>
+          <form id="terminalForm" class="terminal-input-row">
+            <span class="mono t-cmd">$</span>
+            <input id="terminalInput" type="text" class="mono" placeholder="Escribe: help, whoami, infra, apps, status..." aria-label="Comando de terminal" autocomplete="off" />
+          </form>
         </aside>
       </div>
     </section>
@@ -204,7 +213,7 @@
   </main>
 
   <footer class="footer container">
-    <span class="mono">A-Graterol · Cyber Dark Architecture</span>
+    <span id="secretLabTrigger" class="mono">A-Graterol · Cyber Dark Architecture</span>
     <span class="mono muted">GitHub Pages + GitHub REST API + Showcases</span>
   </footer>
 
