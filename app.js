@@ -25,7 +25,7 @@ function escapeHtml(str) {
 function classifyRepo(repo) {
   const hay = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")} ${repo.language || ""}`.toLowerCase();
   if (/(ia|ai|llm|agent|jarvis|auto|bot)/.test(hay)) return "ia";
-  if (/(svp|net|port|scanner|mikrotik|ftth|docker|ssh|cyber|infra|proxy)/.test(hay)) return "redes";
+  if (/(svp|network|port-scanner|mikrotik|ftth|docker|ssh|cyber|infra|proxy)/.test(hay)) return "redes";
   if (/(aetherdesk|anticord|electron|desktop|windows|csharp|webrtc|pwa)/.test(hay)) return "desktop";
   return "web";
 }
