@@ -23,64 +23,83 @@
         <span class="mono">A-Graterol</span>
       </a>
       <nav class="nav" aria-label="Navegación principal">
-        <a href="#perfil">Perfil</a>
-        <a href="#proyectos">Proyectos</a>
+        <a href="#showcases">Muestras</a>
+        <a href="#perfil">Stack</a>
+        <a href="#proyectos">Repositorios</a>
         <a href="#ai-lab">AI Lab</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <button id="openIdeaModalBtn" class="btn btn-outline btn-sm" type="button" title="Atajo: Alt + I">
-        + Nueva Idea JSON
-      </button>
+      <a href="https://github.com/A-Graterol" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+        GitHub @A-Graterol
+      </a>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO -->
+    <!-- HERO SPLIT -->
     <section class="hero container">
-      <div class="hero-badge mono">
-        <span class="pulse-dot"></span>
-        TSU en Análisis y Diseño de Sistemas · Redes &amp; Software
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge mono">
+            <span class="pulse-dot"></span>
+            TSU en Análisis y Diseño de Sistemas · Redes &amp; Software
+          </div>
+          <h1>
+            Arquitectura de Redes, <br />
+            <span class="gradient-text">Sistemas &amp; Automatización IA</span>
+          </h1>
+          <p class="hero-sub">
+            Soy <strong>Andrés Graterol</strong>. Diseño infraestructura de redes (FTTH, MikroTik, Ubuntu Server, Docker)
+            y construyo aplicaciones de escritorio, tiempo real y agentes autónomos en Python, Electron, C# y JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a href="#showcases" class="btn btn-primary">Ver Muestras de Apps</a>
+            <a href="#proyectos" class="btn btn-glass">Repositorios GitHub</a>
+            <a href="#ai-lab" class="btn btn-outline">AI Lab &amp; Ideas</a>
+          </div>
+        </div>
+
+        <aside class="glass-card terminal-card" aria-label="Resumen técnico del sistema">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="mono terminal-title">agraterol@infra-node:~</span>
+          </div>
+          <pre class="terminal-body mono"><code><span class="t-cmd">$ whoami --profile</span>
+<span class="t-key">role</span>     : TSU Análisis y Diseño de Sistemas
+<span class="t-key">infra</span>    : FTTH · MikroTik · Ubuntu · Docker
+<span class="t-key">desktop</span>  : Electron · Python · Rust · C#
+<span class="t-key">realtime</span> : WebRTC · Node.js · SQLite · SQL
+
+<span class="t-cmd">$ status --portfolio</span>
+<span class="t-ok">●</span> public_repos : <span id="metricRepos">—</span> sincronizados
+<span class="t-ok">●</span> ai_lab_ideas : <span id="metricIdeas">—</span> activas
+<span class="t-ok">●</span> showcases    : Apps &amp; Homelab (solo vista)</code></pre>
+        </aside>
       </div>
-      <h1>
-        Arquitectura de Redes, <br />
-        <span class="gradient-text">Sistemas &amp; Automatización IA</span>
-      </h1>
-      <p class="hero-sub">
-        Soy <strong>Andrés Graterol</strong>. Diseño infraestructura de redes (FTTH, MikroTik, Ubuntu Server, Docker)
-        y construyo aplicaciones de escritorio, tiempo real y agentes autónomos en Python, Electron, C# y JavaScript.
-      </p>
-      <div class="hero-actions">
-        <a href="#proyectos" class="btn btn-primary">Explorar Proyectos</a>
-        <a href="#ai-lab" class="btn btn-glass">AI Lab &amp; Ideas</a>
-        <a href="https://github.com/A-Graterol" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          GitHub @A-Graterol
-        </a>
+    </section>
+
+    <!-- MUESTRAS VISUALES: APPS & HOMELAB (SOLO VISUALIZACIÓN) -->
+    <section id="showcases" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">// 01. SHOWCASE VISUAL &amp; SISTEMAS PRIVADOS</span>
+          <h2>Muestras de Aplicaciones &amp; Servidor</h2>
+        </div>
+        <span class="sync-badge mono">Capturas reales &amp; vistas previas</span>
       </div>
-      <div class="hero-metrics glass-card">
-        <div class="metric">
-          <span class="metric-val mono" id="metricRepos">—</span>
-          <span class="metric-lbl">Repos Públicos</span>
-        </div>
-        <div class="metric">
-          <span class="metric-val mono" id="metricIdeas">—</span>
-          <span class="metric-lbl">Ideas en AI Lab</span>
-        </div>
-        <div class="metric">
-          <span class="metric-val mono">FTTH / Docker</span>
-          <span class="metric-lbl">Infraestructura</span>
-        </div>
-        <div class="metric">
-          <span class="metric-val mono">Python / Electron</span>
-          <span class="metric-lbl">Core Stack</span>
-        </div>
-      </div>
+
+      <div id="showcaseGrid" class="showcase-grid"></div>
     </section>
 
     <!-- PERFIL & STACK -->
     <section id="perfil" class="section container">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">// 01. PERFIL TÉCNICO</span>
+          <span class="eyebrow mono">// 02. PERFIL TÉCNICO</span>
           <h2>Stack &amp; Especialidades</h2>
         </div>
       </div>
@@ -133,8 +152,8 @@
     <section id="proyectos" class="section container">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">// 02. SINCRONIZADO CON GITHUB API</span>
-          <h2>Proyectos Públicos</h2>
+          <span class="eyebrow mono">// 03. SINCRONIZADO CON GITHUB API</span>
+          <h2>Repositorios Públicos</h2>
         </div>
         <span id="syncStatus" class="sync-badge mono">Sincronizando con GitHub...</span>
       </div>
@@ -152,16 +171,14 @@
       </div>
     </section>
 
-    <!-- AI LAB & IDEAS -->
+    <!-- AI LAB & IDEAS (solo lectura pública; editor oculto privado por atajo) -->
     <section id="ai-lab" class="section container">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">// 03. AI LAB &amp; ARCHITECTURE DRAFTS</span>
+          <span class="eyebrow mono">// 04. AI LAB &amp; ARCHITECTURE DRAFTS</span>
           <h2>Laboratorio de Ideas</h2>
         </div>
-        <button id="openIdeaModalBtn2" class="btn btn-primary btn-sm" type="button">
-          + Generar JSON de Idea
-        </button>
+        <span class="sync-badge mono">Arquitectura &amp; I+D</span>
       </div>
 
       <div id="ideasGrid" class="cards-grid ideas-grid">
@@ -173,7 +190,7 @@
     <section id="contacto" class="section container">
       <div class="glass-card contact-card">
         <div>
-          <span class="eyebrow mono">// 04. CONTACTO DIRECTO</span>
+          <span class="eyebrow mono">// 05. CONTACTO DIRECTO</span>
           <h2>¿Construimos algo sólido?</h2>
           <p>Disponible para proyectos de infraestructura de redes, automatización de sistemas y desarrollo de software a medida.</p>
         </div>
@@ -188,15 +205,40 @@
 
   <footer class="footer container">
     <span class="mono">A-Graterol · Cyber Dark Architecture</span>
-    <span class="mono muted">GitHub Pages + GitHub REST API + data/ideas.json</span>
+    <span class="mono muted">GitHub Pages + GitHub REST API + Showcases</span>
   </footer>
 
-  <!-- MODAL GENERADOR DE JSON DE IDEA -->
+  <!-- LIGHTBOX DE VISTA PREVIA DE APP / SERVIDOR -->
+  <div id="previewModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal modal-lg glass-card">
+      <div class="modal-header">
+        <div class="preview-head-left">
+          <img id="previewLogo" src="" alt="Logo de la aplicación" class="preview-modal-logo" />
+          <div>
+            <span id="previewBadge" class="eyebrow mono"></span>
+            <h3 id="previewTitle"></h3>
+          </div>
+        </div>
+        <button id="closePreviewBtn" class="icon-close" type="button" aria-label="Cerrar vista previa">&times;</button>
+      </div>
+      <div class="preview-image-frame">
+        <img id="previewImg" src="" alt="Vista previa del sistema" />
+      </div>
+      <p id="previewDesc" class="card-desc"></p>
+      <div id="previewTags" class="tags"></div>
+      <div class="preview-footer">
+        <span id="previewNote" class="mono muted"></span>
+        <a id="previewRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Ver Repositorio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRIVADO: GENERADOR DE JSON DE IDEA (solo accesible vía atajo Alt+I o Ctrl+Shift+L) -->
   <div id="ideaModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ideaModalTitle">
     <div class="modal glass-card">
       <div class="modal-header">
         <div>
-          <span class="eyebrow mono">// LOCAL IDEA BUILDER (Alt + I)</span>
+          <span class="eyebrow mono">// PRIVATE IDEA BUILDER (Alt + I)</span>
           <h3 id="ideaModalTitle">Generador de JSON de Idea</h3>
         </div>
         <button id="closeIdeaModalBtn" class="icon-close" type="button" aria-label="Cerrar modal">&times;</button>
@@ -210,7 +252,7 @@
           </label>
           <label>
             Categoría
-            <select id="ideaCategory">
+            <select id="ideaCategory" title="Categoría de idea" aria-label="Categoría de idea">
               <option value="IA & Automatización">IA &amp; Automatización</option>
               <option value="Redes & Infraestructura">Redes &amp; Infraestructura</option>
               <option value="Apps de Escritorio">Apps de Escritorio</option>
@@ -221,7 +263,7 @@
         <div class="form-row">
           <label>
             Estado
-            <select id="ideaStatus">
+            <select id="ideaStatus" title="Estado de idea" aria-label="Estado de idea">
               <option value="Concepto">Concepto</option>
               <option value="Prototipo">Prototipo</option>
               <option value="En Desarrollo">En Desarrollo</option>

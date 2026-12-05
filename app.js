@@ -1,12 +1,97 @@
 const GITHUB_USER = "A-Graterol";
 const EXCLUDED_REPOS = new Set(["A-Graterol", "A-Graterol.github.io"]);
-const REPOS_CACHE_KEY = "agraterol_repos_cache_v1";
+const REPOS_CACHE_KEY = "agraterol_repos_cache_v2";
 const CACHE_TTL_MS = 15 * 60 * 1000;
+
+const REPO_LOGOS = {
+  "AetherDesk-App": "assets/aetherdesk-logo.jpg",
+  "AntiCord": "assets/anticord-logo.jpg",
+  "SVP": "assets/svp-logo.png",
+  "CRM-NOTAS": "assets/crm-logo.png",
+  "finanzas-pro-ve": "assets/finanzas-logo.jpg",
+};
+
+// Muestras visuales (apps públicas + muestras no funcionales de sistemas privados/homelab)
+const SHOWCASES = [
+  {
+    id: "aetherdesk",
+    title: "AetherDesk",
+    badge: "APP PÚBLICA · ESCRITORIO REMOTO",
+    isPrivate: false,
+    logo: "assets/aetherdesk-logo.jpg",
+    preview: "assets/aetherdesk-preview.jpg",
+    description: "Escritorio remoto rápido, privado y gratuito para Windows y Móvil (PWA) con bridge nativo en C# y relay WebRTC en Docker.",
+    stack: ["Electron", "WebRTC", "C#", "Docker", "PWA"],
+    repoUrl: "https://github.com/A-Graterol/AetherDesk-App",
+    note: "Cliente multiplataforma · Lanzamientos públicos en GitHub",
+  },
+  {
+    id: "anticord",
+    title: "AntiCord",
+    badge: "APP PÚBLICA · VOZ & STREAMING",
+    isPrivate: false,
+    logo: "assets/anticord-logo.jpg",
+    preview: "assets/anticord-preview.jpg",
+    description: "Plataforma de comunicación en tiempo real con chat, canales de voz WebRTC, streaming 4K y soundboard sin paywalls.",
+    stack: ["WebRTC", "Electron", "React", "Python"],
+    repoUrl: "https://github.com/A-Graterol/AntiCord",
+    note: "v1.0.0 Beta Pública",
+  },
+  {
+    id: "homelab",
+    title: "Aetherion Homelab & JARVIS NOC",
+    badge: "SERVIDOR PRIVADO · SOLO MUESTRA",
+    isPrivate: true,
+    logo: "assets/homelab-logo.jpg",
+    preview: "assets/homelab-preview.jpg",
+    description: "Panel de monitoreo para servidor Ubuntu, salud de contenedores Docker, estado de Cloudflare Tunnel y automatización proactiva.",
+    stack: ["Ubuntu Server", "Docker", "Cloudflare Tunnel", "Python", "Systemd"],
+    repoUrl: "",
+    note: "Sistema interno privado — Captura demostrativa sin endpoints ni IPs reales",
+  },
+  {
+    id: "valkyrie",
+    title: "Valkyrie Sentinel // PC-Doctor",
+    badge: "SISTEMA LOCAL · SOLO MUESTRA",
+    isPrivate: true,
+    logo: "assets/valkyrie-logo.png",
+    preview: "assets/valkyrie-preview.jpg",
+    description: "Agente residente silencioso y estudio Rust/WebView2 para telemetría AMD/Windows, análisis de VRAM y caja negra de incidentes.",
+    stack: ["Python", "Rust", "WebView2", "Windows Telemetry"],
+    repoUrl: "",
+    note: "Herramienta local privada — Solo muestra visual",
+  },
+  {
+    id: "crm-notas",
+    title: "CRM-NOTAS",
+    badge: "APP PÚBLICA · FULL-STACK SQLITE",
+    isPrivate: false,
+    logo: "assets/crm-logo.png",
+    preview: "assets/crm-preview.png",
+    description: "Gestor de notas en Node.js, Express y SQLite con búsqueda en tiempo real, prioridades, exportación JSON/Markdown y tema dual.",
+    stack: ["Node.js", "Express", "SQLite", "HTML5", "CSS3"],
+    repoUrl: "https://github.com/A-Graterol/CRM-NOTAS",
+    note: "Captura real de la interfaz",
+  },
+  {
+    id: "svp-security",
+    title: "SVP & Security AG",
+    badge: "REDES & AUDITORÍA",
+    isPrivate: false,
+    logo: "assets/svp-logo.png",
+    preview: "assets/security-ag-logo.png",
+    description: "SVP (Sistema Virtual de Puertos) en Python/Flask con perfiles MikroTik/Web/DB, evaluación de riesgo y exportación PDF/JSON/CSV.",
+    stack: ["Python", "Flask", "SQLite", "Networking", "ReportLab"],
+    repoUrl: "https://github.com/A-Graterol/SVP",
+    note: "Escáner concurrente con ThreadPoolExecutor",
+  },
+];
 
 let allRepos = [];
 let allIdeas = [];
 let activeFilter = "all";
 
+const showcaseGrid = document.getElementById("showcaseGrid");
 const projectsGrid = document.getElementById("projectsGrid");
 const ideasGrid = document.getElementById("ideasGrid");
 const syncStatus = document.getElementById("syncStatus");
@@ -39,6 +124,43 @@ function formatDate(iso) {
   });
 }
 
+function renderShowcases() {
+  showcaseGrid.innerHTML = SHOWCASES.map(
+    (item) => `
+    <article class="glass-card showcase-card">
+      <div class="showcase-media">
+        <img class="preview-img" src="${escapeHtml(item.preview)}" alt="Vista previa de ${escapeHtml(item.title)}" loading="lazy" />
+        <img class="showcase-logo-badge" src="${escapeHtml(item.logo)}" alt="Logo ${escapeHtml(item.title)}" />
+        <span class="showcase-type-pill ${item.isPrivate ? "private" : ""}">${item.isPrivate ? "Muestra Privada" : "Público"}</span>
+      </div>
+      <div class="showcase-body">
+        <div>
+          <span class="eyebrow mono">${escapeHtml(item.badge)}</span>
+          <h3 class="card-title">${escapeHtml(item.title)}</h3>
+          <p class="card-desc" style="margin-top:0.45rem;">${escapeHtml(item.description)}</p>
+          <div class="tags" style="margin-top:0.8rem;">
+            ${item.stack.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}
+          </div>
+        </div>
+        <div class="showcase-actions">
+          <button class="btn btn-glass btn-sm preview-open-btn" data-id="${escapeHtml(item.id)}" type="button">
+            Ampliar Muestra
+          </button>
+          ${
+            item.repoUrl
+              ? `<a class="card-link mono" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>`
+              : `<span class="mono muted" style="font-size:0.75rem;">Solo Visualización</span>`
+          }
+        </div>
+      </div>
+    </article>`
+  ).join("");
+
+  showcaseGrid.querySelectorAll(".preview-open-btn").forEach((btn) => {
+    btn.addEventListener("click", () => openPreviewModal(btn.dataset.id));
+  });
+}
+
 function renderRepos() {
   if (activeFilter === "ideas") {
     projectsGrid.innerHTML = `<div class="glass-card skeleton-card">Filtro activo: <strong>Ideas / Lab</strong>. Revisa la sección inferior de Laboratorio de Ideas.</div>`;
@@ -59,11 +181,15 @@ function renderRepos() {
     .map((repo) => {
       const lang = repo.language || (repo.topics?.includes("electron") ? "Electron" : "Multi-Stack");
       const topics = (repo.topics || []).slice(0, 5);
+      const logo = REPO_LOGOS[repo.name];
       return `
         <article class="glass-card project-card">
           <div>
             <div class="card-top">
-              <h3 class="card-title">${escapeHtml(repo.name)}</h3>
+              <div class="repo-brand">
+                ${logo ? `<img class="repo-logo-sm" src="${escapeHtml(logo)}" alt="Logo ${escapeHtml(repo.name)}" />` : ""}
+                <h3 class="card-title">${escapeHtml(repo.name)}</h3>
+              </div>
               <span class="lang-pill">${escapeHtml(lang)}</span>
             </div>
             <p class="card-desc" style="margin-top:0.55rem;">
@@ -149,7 +275,7 @@ async function loadGitHubRepos() {
       if (Date.now() - cached.ts < CACHE_TTL_MS && Array.isArray(cached.data)) {
         allRepos = cached.data;
         metricRepos.textContent = String(allRepos.length);
-        syncStatus.textContent = `GitHub API · ${allRepos.length} repos (caché)`;
+        syncStatus.textContent = `GitHub API · ${allRepos.length} repos`;
         renderRepos();
         return;
       }
@@ -199,9 +325,43 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
-// Idea JSON Generator Modal
+// Preview Lightbox Modal
+const previewModal = document.getElementById("previewModal");
+const closePreviewBtn = document.getElementById("closePreviewBtn");
+
+function openPreviewModal(id) {
+  const item = SHOWCASES.find((s) => s.id === id);
+  if (!item) return;
+  document.getElementById("previewLogo").src = item.logo;
+  document.getElementById("previewBadge").textContent = item.badge;
+  document.getElementById("previewTitle").textContent = item.title;
+  document.getElementById("previewImg").src = item.preview;
+  document.getElementById("previewDesc").textContent = item.description;
+  document.getElementById("previewTags").innerHTML = item.stack.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("");
+  document.getElementById("previewNote").textContent = item.note;
+  const repoBtn = document.getElementById("previewRepoLink");
+  if (item.repoUrl) {
+    repoBtn.href = item.repoUrl;
+    repoBtn.style.display = "inline-flex";
+  } else {
+    repoBtn.style.display = "none";
+  }
+  previewModal.classList.add("open");
+  previewModal.setAttribute("aria-hidden", "false");
+}
+
+function closePreviewModal() {
+  previewModal.classList.remove("open");
+  previewModal.setAttribute("aria-hidden", "true");
+}
+
+closePreviewBtn.addEventListener("click", closePreviewModal);
+previewModal.addEventListener("click", (e) => {
+  if (e.target === previewModal) closePreviewModal();
+});
+
+// Private Idea JSON Generator Modal (solo accesible vía Alt+I o Ctrl+Shift+L)
 const ideaModal = document.getElementById("ideaModal");
-const openBtns = [document.getElementById("openIdeaModalBtn"), document.getElementById("openIdeaModalBtn2")];
 const closeBtn = document.getElementById("closeIdeaModalBtn");
 const ideaForm = document.getElementById("ideaForm");
 const jsonPreview = document.getElementById("jsonPreview");
@@ -211,13 +371,13 @@ const copyFeedback = document.getElementById("copyFeedback");
 
 let generatedList = [];
 
-function openModal() {
+function openIdeaModal() {
   ideaModal.classList.add("open");
   ideaModal.setAttribute("aria-hidden", "false");
   updateJsonPreview();
 }
 
-function closeModal() {
+function closeIdeaModal() {
   ideaModal.classList.remove("open");
   ideaModal.setAttribute("aria-hidden", "true");
 }
@@ -233,12 +393,13 @@ function buildIdeaFromForm() {
   if (!title && !description) return null;
 
   return {
-    id: title
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || `idea-${Date.now()}`,
+    id:
+      title
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || `idea-${Date.now()}`,
     title: title || "Nueva Idea",
     category,
     status,
@@ -258,18 +419,18 @@ function updateJsonPreview() {
   jsonPreview.textContent = JSON.stringify(generatedList, null, 2);
 }
 
-openBtns.forEach((b) => b && b.addEventListener("click", openModal));
-closeBtn.addEventListener("click", closeModal);
+closeBtn.addEventListener("click", closeIdeaModal);
 ideaModal.addEventListener("click", (e) => {
-  if (e.target === ideaModal) closeModal();
+  if (e.target === ideaModal) closeIdeaModal();
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.altKey && e.key.toLowerCase() === "i") {
+  if ((e.altKey && e.key.toLowerCase() === "i") || (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l")) {
     e.preventDefault();
-    openModal();
-  } else if (e.key === "Escape" && ideaModal.classList.contains("open")) {
-    closeModal();
+    openIdeaModal();
+  } else if (e.key === "Escape") {
+    if (previewModal.classList.contains("open")) closePreviewModal();
+    if (ideaModal.classList.contains("open")) closeIdeaModal();
   }
 });
 
@@ -300,5 +461,6 @@ downloadJsonBtn.addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
+renderShowcases();
 loadGitHubRepos();
 loadIdeas();
