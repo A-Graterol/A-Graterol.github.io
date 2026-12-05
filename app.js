@@ -1,6 +1,6 @@
 const GITHUB_USER = "A-Graterol";
-const EXCLUDED_REPOS = new Set(["A-Graterol", "A-Graterol.github.io"]);
-const REPOS_CACHE_KEY = "agraterol_repos_cache_v2";
+const EXCLUDED_REPOS = new Set(["A-Graterol", "A-Graterol.github.io", "para-valeria"]);
+const REPOS_CACHE_KEY = "agraterol_repos_cache_v3";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const REPO_LOGOS = {
