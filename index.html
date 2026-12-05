@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrés Graterol (A-Graterol) — Infraestructura, Sistemas &amp; AI Lab</title>
+  <meta name="description" content="Portafolio técnico de Andrés Graterol: TSU en Análisis y Diseño de Sistemas, redes FTTH/MikroTik, Docker, desarrollo Python/Electron/JS y Laboratorio de Ideas con IA." />
+  <meta name="theme-color" content="#050914" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="mono">A-Graterol</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#perfil">Perfil</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#ai-lab">AI Lab</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button id="openIdeaModalBtn" class="btn btn-outline btn-sm" type="button" title="Atajo: Alt + I">
+        + Nueva Idea JSON
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-badge mono">
+        <span class="pulse-dot"></span>
+        TSU en Análisis y Diseño de Sistemas · Redes &amp; Software
+      </div>
+      <h1>
+        Arquitectura de Redes, <br />
+        <span class="gradient-text">Sistemas &amp; Automatización IA</span>
+      </h1>
+      <p class="hero-sub">
+        Soy <strong>Andrés Graterol</strong>. Diseño infraestructura de redes (FTTH, MikroTik, Ubuntu Server, Docker)
+        y construyo aplicaciones de escritorio, tiempo real y agentes autónomos en Python, Electron, C# y JavaScript.
+      </p>
+      <div class="hero-actions">
+        <a href="#proyectos" class="btn btn-primary">Explorar Proyectos</a>
+        <a href="#ai-lab" class="btn btn-glass">AI Lab &amp; Ideas</a>
+        <a href="https://github.com/A-Graterol" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          GitHub @A-Graterol
+        </a>
+      </div>
+      <div class="hero-metrics glass-card">
+        <div class="metric">
+          <span class="metric-val mono" id="metricRepos">—</span>
+          <span class="metric-lbl">Repos Públicos</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono" id="metricIdeas">—</span>
+          <span class="metric-lbl">Ideas en AI Lab</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono">FTTH / Docker</span>
+          <span class="metric-lbl">Infraestructura</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val mono">Python / Electron</span>
+          <span class="metric-lbl">Core Stack</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIL & STACK -->
+    <section id="perfil" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">// 01. PERFIL TÉCNICO</span>
+          <h2>Stack &amp; Especialidades</h2>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <article class="glass-card stack-card">
+          <div class="stack-icon mono">NET // INFRA</div>
+          <h3>Redes &amp; Infraestructura</h3>
+          <p>Diseño y operación de enlaces FTTH, enrutamiento MikroTik, servidores Linux/Ubuntu, despliegue Docker y túneles seguros.</p>
+          <div class="tags">
+            <span class="tag">MikroTik</span>
+            <span class="tag">FTTH</span>
+            <span class="tag">Ubuntu Server</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Cloudflare Tunnel</span>
+            <span class="tag">Nginx</span>
+          </div>
+        </article>
+
+        <article class="glass-card stack-card">
+          <div class="stack-icon mono">DEV // DESKTOP</div>
+          <h3>Desarrollo &amp; Sistemas</h3>
+          <p>Aplicaciones de escritorio multiplataforma, comunicación WebRTC de baja latencia, APIs REST y persistencia SQL.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">CustomTkinter</span>
+            <span class="tag">Electron</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C#</span>
+            <span class="tag">SQLite / SQL</span>
+          </div>
+        </article>
+
+        <article class="glass-card stack-card">
+          <div class="stack-icon mono">AI // OPS</div>
+          <h3>IA &amp; Automatización</h3>
+          <p>Agentes locales tipo JARVIS, telemetría de hardware en tiempo real, auto-remediación y orquestación con LLMs.</p>
+          <div class="tags">
+            <span class="tag">LLM Agents</span>
+            <span class="tag">Telemetry</span>
+            <span class="tag">PowerShell</span>
+            <span class="tag">Bash</span>
+            <span class="tag">WebRTC</span>
+            <span class="tag">PWA</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FILTROS GLOBALES + PROYECTOS GITHUB -->
+    <section id="proyectos" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">// 02. SINCRONIZADO CON GITHUB API</span>
+          <h2>Proyectos Públicos</h2>
+        </div>
+        <span id="syncStatus" class="sync-badge mono">Sincronizando con GitHub...</span>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filtrar por categoría">
+        <button class="filter-btn active" data-filter="all" type="button">Todos</button>
+        <button class="filter-btn" data-filter="ia" type="button">IA &amp; Automatización</button>
+        <button class="filter-btn" data-filter="redes" type="button">Redes &amp; Infraestructura</button>
+        <button class="filter-btn" data-filter="desktop" type="button">Apps de Escritorio</button>
+        <button class="filter-btn" data-filter="ideas" type="button">Ideas / Lab</button>
+      </div>
+
+      <div id="projectsGrid" class="cards-grid">
+        <div class="glass-card skeleton-card">Cargando repositorios desde GitHub...</div>
+      </div>
+    </section>
+
+    <!-- AI LAB & IDEAS -->
+    <section id="ai-lab" class="section container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">// 03. AI LAB &amp; ARCHITECTURE DRAFTS</span>
+          <h2>Laboratorio de Ideas</h2>
+        </div>
+        <button id="openIdeaModalBtn2" class="btn btn-primary btn-sm" type="button">
+          + Generar JSON de Idea
+        </button>
+      </div>
+
+      <div id="ideasGrid" class="cards-grid ideas-grid">
+        <div class="glass-card skeleton-card">Cargando ideas desde data/ideas.json...</div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section container">
+      <div class="glass-card contact-card">
+        <div>
+          <span class="eyebrow mono">// 04. CONTACTO DIRECTO</span>
+          <h2>¿Construimos algo sólido?</h2>
+          <p>Disponible para proyectos de infraestructura de redes, automatización de sistemas y desarrollo de software a medida.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/A-Graterol" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
+          <a href="https://www.linkedin.com/in/andr%C3%A9s-graterol-1b8736234" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn</a>
+          <a href="https://www.tiktok.com/@aklo24" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TikTok @aklo24</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span class="mono">A-Graterol · Cyber Dark Architecture</span>
+    <span class="mono muted">GitHub Pages + GitHub REST API + data/ideas.json</span>
+  </footer>
+
+  <!-- MODAL GENERADOR DE JSON DE IDEA -->
+  <div id="ideaModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ideaModalTitle">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow mono">// LOCAL IDEA BUILDER (Alt + I)</span>
+          <h3 id="ideaModalTitle">Generador de JSON de Idea</h3>
+        </div>
+        <button id="closeIdeaModalBtn" class="icon-close" type="button" aria-label="Cerrar modal">&times;</button>
+      </div>
+
+      <form id="ideaForm" class="idea-form">
+        <div class="form-row">
+          <label>
+            Título
+            <input type="text" id="ideaTitle" required placeholder="Ej: NetRack Core — Auditoría BGP/FTTH" />
+          </label>
+          <label>
+            Categoría
+            <select id="ideaCategory">
+              <option value="IA & Automatización">IA &amp; Automatización</option>
+              <option value="Redes & Infraestructura">Redes &amp; Infraestructura</option>
+              <option value="Apps de Escritorio">Apps de Escritorio</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Estado
+            <select id="ideaStatus">
+              <option value="Concepto">Concepto</option>
+              <option value="Prototipo">Prototipo</option>
+              <option value="En Desarrollo">En Desarrollo</option>
+            </select>
+          </label>
+          <label>
+            Stack (separado por comas)
+            <input type="text" id="ideaStack" required placeholder="Python, FastAPI, Docker, MikroTik API" />
+          </label>
+        </div>
+
+        <label>
+          Descripción Técnica
+          <textarea id="ideaDescription" rows="2" required placeholder="Problema que resuelve y alcance técnico..."></textarea>
+        </label>
+
+        <label>
+          Arquitectura Propuesta
+          <textarea id="ideaArchitecture" rows="2" required placeholder="Componentes, flujo de datos, almacenamiento y despliegue..."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Generar Bloque JSON</button>
+          <button type="button" id="copyJsonBtn" class="btn btn-glass btn-sm">Copiar ideas.json</button>
+          <button type="button" id="downloadJsonBtn" class="btn btn-outline btn-sm">Descargar ideas.json</button>
+        </div>
+      </form>
+
+      <div class="json-preview-wrap">
+        <div class="json-preview-head mono">
+          <span>Vista previa lista para <code>data/ideas.json</code> + <code>git push</code></span>
+          <span id="copyFeedback" class="copy-feedback"></span>
+        </div>
+        <pre id="jsonPreview" class="json-preview mono"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
