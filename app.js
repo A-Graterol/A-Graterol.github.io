@@ -1,6 +1,6 @@
 const GITHUB_USER = "A-Graterol";
 const EXCLUDED_REPOS = new Set(["A-Graterol", "A-Graterol.github.io", "para-valeria"]);
-const REPOS_CACHE_KEY = "agraterol_repos_cache_v3";
+const REPOS_CACHE_KEY = "agraterol_repos_cache_v4";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const REPO_LOGOS = {
@@ -112,7 +112,7 @@ function classifyRepo(repo) {
   const hay = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")} ${repo.language || ""}`.toLowerCase();
   if (/(ia|ai|llm|agent|jarvis|auto|bot)/.test(hay)) return "ia";
   if (/(svp|network|port-scanner|mikrotik|ftth|docker|ssh|cyber|infra|proxy)/.test(hay)) return "redes";
-  if (/(aetherdesk|anticord|electron|desktop|windows|csharp|webrtc|pwa)/.test(hay)) return "desktop";
+  if (/(valkyrie|rust|webview2|aetherdesk|anticord|electron|desktop|windows|csharp|webrtc|pwa)/.test(hay)) return "desktop";
   return "web";
 }
 
@@ -459,7 +459,7 @@ function runTerminalCmd(cmdRaw) {
   const responses = {
     whoami: `<span class="t-cmd">$ whoami --profile</span>\n<span class="t-key">name</span>     : Andrés Graterol (A-Graterol)\n<span class="t-key">role</span>     : TSU Análisis y Diseño de Sistemas\n<span class="t-key">focus</span>    : Redes FTTH/MikroTik · Desktop · AI Ops`,
     infra: `<span class="t-cmd">$ infra --stack</span>\n<span class="t-key">network</span>  : FTTH · MikroTik RouterOS · SNMP\n<span class="t-key">servers</span>  : Ubuntu Server · Docker · Systemd\n<span class="t-key">edge</span>     : Nginx · Cloudflare Tunnel (Zero Trust)`,
-    apps: `<span class="t-cmd">$ ls ./apps --featured</span>\n<span class="t-ok">●</span> AetherDesk-App  (Electron + C# + WebRTC)\n<span class="t-ok">●</span> AntiCord        (WebRTC + React + Python)\n<span class="t-ok">●</span> SVP             (Python + Flask + Risk Audit)\n<span class="t-ok">●</span> CRM-NOTAS       (Node.js + Express + SQLite)`,
+    apps: `<span class="t-cmd">$ ls ./apps --featured</span>\n<span class="t-ok">●</span> Valkyrie-PC     (Rust + WebView2 + Win32 API)\n<span class="t-ok">●</span> AetherDesk-App  (Electron + C# + WebRTC)\n<span class="t-ok">●</span> AntiCord        (WebRTC + React + Python)\n<span class="t-ok">●</span> SVP             (Python + Flask + Risk Audit)\n<span class="t-ok">●</span> CRM-NOTAS       (Node.js + Express + SQLite)`,
     status: `<span class="t-cmd">$ status --portfolio</span>\n<span class="t-ok">●</span> public_repos : ${reposCount} sincronizados\n<span class="t-ok">●</span> ai_lab_ideas : ${ideasCount} activas\n<span class="t-ok">●</span> showcases    : Apps &amp; Homelab (solo vista)`,
     help: `<span class="t-cmd">$ help</span>\nComandos disponibles: <span class="t-key">whoami</span>, <span class="t-key">infra</span>, <span class="t-key">apps</span>, <span class="t-key">status</span>, <span class="t-key">clear</span>`,
   };

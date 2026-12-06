@@ -11,13 +11,13 @@
   },
   {
     "id": "jarvis-valkyrie-telemetry-mesh",
-    "title": "JARVIS + Valkyrie Sentinel Mesh",
+    "title": "Valkyrie-PC + JARVIS Telemetry Mesh",
     "category": "IA & Automatización",
-    "status": "Prototipo",
-    "description": "Malla híbrida de telemetría AMD/Windows y agente proactivo en Ubuntu Server capaz de detectar tirones, diagnosticar cuellos de botella y sugerir remediaciones.",
-    "architecture": "Agente residente ligero en Python + estudio nativo en Rust/WebView2 enviando eventos JSON vía webhook seguro hacia servidor Linux con orquestación LLM.",
-    "stack": ["Python", "Rust", "WebView2", "Ubuntu Server", "LLM Agents"],
-    "createdAt": "2026-11-28"
+    "status": "En Desarrollo",
+    "description": "Suite universal Windows en Rust/WebView2 (Valkyrie-PC v8.4 Pro) integrada con IA multi-proveedor (Gemini/OpenAI/Ollama) y control móvil LAN con PIN.",
+    "architecture": "Motor nativo en Rust + Win32 API + WebView2 con telemetría AMD/NVIDIA/Intel, auto-updater vía GitHub Releases y puente opcional hacia servidor Linux.",
+    "stack": ["Rust", "WebView2", "Win32 API", "Ollama / Gemini", "Ubuntu Server"],
+    "createdAt": "2026-12-06"
   },
   {
     "id": "mikrotik-ftth-anomaly-agent",
