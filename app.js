@@ -4,6 +4,7 @@ const REPOS_CACHE_KEY = "agraterol_repos_cache_v3";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 const REPO_LOGOS = {
+  "Valkyrie-PC": "assets/valkyrie-logo.png",
   "AetherDesk-App": "assets/aetherdesk-logo.jpg",
   "AntiCord": "assets/anticord-logo.jpg",
   "SVP": "assets/svp-logo.png",
@@ -51,15 +52,15 @@ const SHOWCASES = [
   },
   {
     id: "valkyrie",
-    title: "Valkyrie Sentinel // PC-Doctor",
-    badge: "SISTEMA LOCAL · SOLO MUESTRA",
-    isPrivate: true,
+    title: "Valkyrie-PC",
+    badge: "APP PÚBLICA · SUITE WINDOWS RUST",
+    isPrivate: false,
     logo: "assets/valkyrie-logo.png",
     preview: "assets/valkyrie-preview.jpg",
-    description: "Agente residente silencioso y estudio Rust/WebView2 para telemetría AMD/Windows, análisis de VRAM y caja negra de incidentes.",
-    stack: ["Python", "Rust", "WebView2", "Windows Telemetry"],
-    repoUrl: "",
-    note: "Herramienta local privada — Solo muestra visual",
+    description: "Suite universal todo-en-uno para Windows 10/11 en Rust + WebView2: telemetría AMD/NVIDIA/Intel, Gaming Boost, Mini-HUD, limpieza profunda, escudo de privacidad, speedtest, control móvil LAN con PIN y analizador BSOD.",
+    stack: ["Rust", "WebView2", "Win32 API", "JavaScript", "Inno Setup"],
+    repoUrl: "https://github.com/A-Graterol/Valkyrie-PC",
+    note: "v8.4.0 Pro · Instalador Windows x64 (.exe) + Portable · ES / EN / PT",
   },
   {
     id: "crm-notas",
