@@ -60,7 +60,7 @@ const SHOWCASES = [
     description: "Suite universal todo-en-uno para Windows 10/11 en Rust + WebView2: telemetría AMD/NVIDIA/Intel, Gaming Boost, Mini-HUD, limpieza profunda, escudo de privacidad, speedtest, control móvil LAN con PIN y analizador BSOD.",
     stack: ["Rust", "WebView2", "Win32 API", "JavaScript", "Inno Setup"],
     repoUrl: "https://github.com/A-Graterol/Valkyrie-PC",
-    note: "v8.5.0 Pro · 1 solo .exe embebido + Instalador x64 + Auto-Updater · ES / EN / PT",
+    note: "v9.0.0 Pro · 1 solo .exe embebido + Auditor Drivers + Gráficas 2m + Auto-Updater · ES / EN / PT",
   },
   {
     id: "crm-notas",
